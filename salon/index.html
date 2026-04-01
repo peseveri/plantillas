@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[NOMBRE_NEGOCIO] – Peluquería Femenina en [CIUDAD] | Turnos por WhatsApp</title>
+  <meta name="description" content="Peluquería femenina en [CIUDAD]. Corte, color, brushing, tratamientos y más. Reservá tu turno fácil y rápido por WhatsApp. ¡Tu cabello merece lo mejor!" />
+  <meta name="robots" content="index, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            rose:    { 50:'#fff1f2', 100:'#ffe4e6', 200:'#fecdd3', 300:'#fda4af', 400:'#fb7185', 500:'#f43f5e', 600:'#e11d48' },
+            blush:   { light:'#fdf4f0', mid:'#f9e8e0', dark:'#e8c9bc' },
+            gold:    { light:'#fdf8ee', mid:'#f5e6c8', DEFAULT:'#c9a96e', dark:'#a07840' },
+            cream:   '#faf7f4',
+          },
+          fontFamily: {
+            serif:  ['Playfair Display', 'Georgia', 'serif'],
+            sans:   ['Lato', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ── base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    body { font-family: 'Lato', sans-serif; color: #3d2b1f; background: #faf7f4; }
+
+    /* ── typography helpers ── */
+    .font-serif  { font-family: 'Playfair Display', serif; }
+    .italic-serif{ font-family: 'Playfair Display', serif; font-style: italic; }
+
+    /* ── gradient hero ── */
+    .hero-bg {
+      background: linear-gradient(135deg, #fdf4f0 0%, #fdf0ec 40%, #fce8df 100%);
+    }
+    .hero-accent {
+      background: linear-gradient(135deg, #e8c9bc 0%, #f5d5c8 100%);
+    }
+
+    /* ── section divider ── */
+    .wave-divider {
+      width: 100%; overflow: hidden; line-height: 0;
+    }
+    .wave-divider svg { display: block; }
+
+    /* ── card hover ── */
+    .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 40px rgba(180,120,90,.12); }
+    .gallery-card:hover .gallery-overlay { opacity: 1; }
+
+    /* ── gallery overlay ── */
+    .gallery-overlay {
+      opacity: 0;
+      transition: opacity .3s ease;
+      background: linear-gradient(to top, rgba(61,43,31,.7) 0%, transparent 60%);
+    }
+
+    /* ── WhatsApp float ── */
+    .wa-float {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: #25d366;
+      border-radius: 50%;
+      width: 62px; height: 62px;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.45);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .wa-float:hover { transform: scale(1.08); box-shadow: 0 10px 32px rgba(37,211,102,.55); }
+    .wa-float svg   { width: 34px; height: 34px; fill: #fff; }
+
+    /* ── pulse ring ── */
+    .wa-float::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 2px solid rgba(37,211,102,.5);
+      animation: pulse-ring 2s ease-out infinite;
+    }
+    @keyframes pulse-ring {
+      0%   { transform: scale(1); opacity: .8; }
+      100% { transform: scale(1.35); opacity: 0; }
+    }
+
+    /* ── testimonial card ── */
+    .stars { color: #c9a96e; letter-spacing: .05em; }
+
+    /* ── smooth scroll ── */
+    html { scroll-behavior: smooth; }
+
+    /* ── nav scrolled ── */
+    nav { transition: box-shadow .3s; }
+
+    /* ── section spacing ── */
+    section { scroll-margin-top: 72px; }
+
+    /* ── gallery grid items ── */
+    .gallery-item { aspect-ratio: 1/1; }
+
+    /* ── btn styles ── */
+    .btn-wa {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: #25d366; color: #fff;
+      font-family: 'Lato', sans-serif; font-weight: 700; letter-spacing: .04em;
+      padding: .85rem 2rem; border-radius: 9999px;
+      box-shadow: 0 4px 16px rgba(37,211,102,.35);
+      transition: background .2s, transform .2s, box-shadow .2s;
+      text-decoration: none;
+    }
+    .btn-wa:hover { background: #1ebe59; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.45); }
+    .btn-wa svg   { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: .55rem;
+      border: 2px solid #c9a96e; color: #a07840;
+      font-family: 'Lato', sans-serif; font-weight: 700; letter-spacing: .04em;
+      padding: .8rem 2rem; border-radius: 9999px;
+      transition: background .2s, color .2s, transform .2s;
+      text-decoration: none; background: transparent;
+    }
+    .btn-outline:hover { background: #c9a96e; color: #fff; transform: translateY(-2px); }
+
+    .btn-ig {
+      display: inline-flex; align-items: center; gap: .55rem;
+      background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+      color: #fff;
+      font-family: 'Lato', sans-serif; font-weight: 700; letter-spacing: .04em;
+      padding: .85rem 2rem; border-radius: 9999px;
+      box-shadow: 0 4px 16px rgba(220,39,67,.25);
+      transition: opacity .2s, transform .2s;
+      text-decoration: none;
+    }
+    .btn-ig:hover { opacity: .9; transform: translateY(-2px); }
+    .btn-ig svg   { width: 22px; height: 22px; fill: #fff; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAV
+════════════════════════════════════════════ -->
+<nav class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-rose-100 shadow-sm">
+  <div class="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
+    <a href="#inicio" class="font-serif text-xl font-bold tracking-wide text-rose-600">[NOMBRE_NEGOCIO]</a>
+    <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-600">
+      <a href="#servicios" class="hover:text-rose-500 transition-colors">Servicios</a>
+      <a href="#galeria"   class="hover:text-rose-500 transition-colors">Galería</a>
+      <a href="#nosotras"  class="hover:text-rose-500 transition-colors">Nosotras</a>
+      <a href="#opiniones" class="hover:text-rose-500 transition-colors">Opiniones</a>
+      <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="btn-wa text-sm py-2 px-5">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Reservar turno
+      </a>
+    </div>
+    <!-- Mobile CTA -->
+    <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="md:hidden btn-wa text-sm py-2 px-4">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Turno
+    </a>
+  </div>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section id="inicio" class="hero-bg pt-16 pb-0 overflow-hidden">
+  <div class="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-10 items-center min-h-[88vh]">
+
+    <!-- Text -->
+    <div class="py-16 md:py-24 flex flex-col gap-6">
+      <span class="inline-block text-xs font-bold uppercase tracking-widest text-rose-400 bg-rose-50 border border-rose-100 rounded-full px-4 py-1 w-fit">Peluquería en [CIUDAD]</span>
+
+      <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-stone-800">
+        Tu mejor versión<br/>
+        <span class="italic-serif text-rose-500">empieza en el espejo</span>
+      </h1>
+
+      <p class="text-lg text-stone-500 leading-relaxed max-w-md">
+        En <strong class="text-stone-700">[NOMBRE_NEGOCIO]</strong> transformamos tu cabello con técnica, amor y los mejores productos. Porque vos merecés sentirte radiante cada día.
+      </p>
+
+      <div class="flex flex-wrap gap-3 mt-2">
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="btn-wa text-base">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Reservá tu turno ahora
+        </a>
+        <a href="#servicios" class="btn-outline text-base">Ver servicios</a>
+      </div>
+
+      <!-- Trust badges -->
+      <div class="flex flex-wrap gap-6 mt-4">
+        <div class="flex items-center gap-2 text-sm text-stone-500">
+          <span class="text-rose-400 text-lg">✦</span> +500 clientas felices
+        </div>
+        <div class="flex items-center gap-2 text-sm text-stone-500">
+          <span class="text-rose-400 text-lg">✦</span> Atención personalizada
+        </div>
+        <div class="flex items-center gap-2 text-sm text-stone-500">
+          <span class="text-rose-400 text-lg">✦</span> Turnos fáciles por WhatsApp
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero image placeholder -->
+    <div class="hidden md:flex justify-center items-end h-full pt-10">
+      <div class="relative w-full max-w-sm">
+        <!-- Decorative blobs -->
+        <div class="absolute -top-8 -right-8 w-48 h-48 rounded-full bg-rose-100 opacity-60 blur-2xl"></div>
+        <div class="absolute -bottom-8 -left-8 w-40 h-40 rounded-full bg-amber-100 opacity-60 blur-2xl"></div>
+
+        <!-- Image card -->
+        <div class="relative hero-accent rounded-3xl rounded-br-none overflow-hidden shadow-2xl" style="aspect-ratio:3/4;">
+          <!-- Placeholder visual -->
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-rose-100 via-blush-mid to-amber-50">
+            <svg class="w-24 h-24 text-rose-300 opacity-60" viewBox="0 0 80 80" fill="currentColor">
+              <path d="M40 8C22.3 8 8 22.3 8 40s14.3 32 32 32 32-14.3 32-32S57.7 8 40 8zm0 12c5.5 0 10 4.5 10 10s-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10zm0 44.8c-8.4 0-15.8-4.3-20.2-10.8.1-6.7 13.4-10.4 20.2-10.4s20.1 3.7 20.2 10.4C55.8 60.5 48.4 64.8 40 64.8z"/>
+            </svg>
+            <p class="font-serif italic text-rose-300 text-sm text-center px-6">Tu foto aquí<br/>muestra lo mejor de tu trabajo</p>
+          </div>
+          <!-- Overlay badge -->
+          <div class="absolute bottom-5 left-5 right-5 bg-white/80 backdrop-blur rounded-2xl p-4 shadow">
+            <p class="font-serif text-stone-700 text-sm font-semibold">"Salí sintiéndome otra persona"</p>
+            <p class="text-xs text-stone-400 mt-1">— Luciana M., clienta de [CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Wave -->
+  <div class="wave-divider mt-10">
+    <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path fill="#faf7f4" d="M0,40 C360,0 1080,80 1440,40 L1440,60 L0,60 Z"/>
+    </svg>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SERVICIOS
+════════════════════════════════════════════ -->
+<section id="servicios" class="py-24 bg-[#faf7f4]">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Lo que hacemos</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-800 mt-2">Servicios para <span class="italic-serif text-rose-500">brillar</span></h2>
+      <p class="text-stone-400 mt-3 max-w-xl mx-auto">Desde el primer corte hasta el tratamiento más completo. Todo lo que tu cabello necesita, en un solo lugar.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <!-- Card template -->
+      <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-rose-50 transition-all duration-300 cursor-default">
+        <div class="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center mb-4 text-2xl">✂️</div>
+        <h3 class="font-serif text-lg font-semibold text-stone-800 mb-2">Corte & Puntas</h3>
+        <p class="text-stone-500 text-sm leading-relaxed">Cortes personalizados según tu rostro y estilo de vida. Porque un buen corte lo cambia todo.</p>
+      </div>
+
+      <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-rose-50 transition-all duration-300 cursor-default">
+        <div class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center mb-4 text-2xl">🎨</div>
+        <h3 class="font-serif text-lg font-semibold text-stone-800 mb-2">Color & Mechas</h3>
+        <p class="text-stone-500 text-sm leading-relaxed">Coloraciones, mechas balayage, californianas y técnicas modernas. Colores que duran y que cuidan.</p>
+      </div>
+
+      <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-rose-50 transition-all duration-300 cursor-default">
+        <div class="w-12 h-12 rounded-full bg-rose-50 flex items-center justify-center mb-4 text-2xl">💨</div>
+        <h3 class="font-serif text-lg font-semibold text-stone-800 mb-2">Brushing & Peinados</h3>
+        <p class="text-stone-500 text-sm leading-relaxed">Brushing liso, con volumen o con ondas. Peinados para eventos especiales y uso diario.</p>
+      </div>
+
+      <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-rose-50 transition-all duration-300 cursor-default">
+        <div class="w-12 h-12 rounded-full bg-green-50 flex items-center justify-center mb-4 text-2xl">✨</div>
+        <h3 class="font-serif text-lg font-semibold text-stone-800 mb-2">Tratamientos</h3>
+        <p class="text-stone-500 text-sm leading-relaxed">Hidratación profunda, keratina, botox capilar y más. Devolvele vida y brillo a tu cabello.</p>
+      </div>
+
+      <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-rose-50 transition-all duration-300 cursor-default">
+        <div class="w-12 h-12 rounded-full bg-purple-50 flex items-center justify-center mb-4 text-2xl">🌿</div>
+        <h3 class="font-serif text-lg font-semibold text-stone-800 mb-2">Alisados</h3>
+        <p class="text-stone-500 text-sm leading-relaxed">Progresivo, japonés y técnicas de última generación. Resultados lisos y sedosos que perduran.</p>
+      </div>
+
+      <div class="service-card bg-white rounded-2xl p-7 shadow-sm border border-rose-50 transition-all duration-300 cursor-default">
+        <div class="w-12 h-12 rounded-full bg-amber-50 flex items-center justify-center mb-4 text-2xl">💍</div>
+        <h3 class="font-serif text-lg font-semibold text-stone-800 mb-2">Peinados de Novia</h3>
+        <p class="text-stone-500 text-sm leading-relaxed">Tu día más especial merece el mejor peinado. Prueba y sesión completa a tu medida.</p>
+      </div>
+
+    </div>
+
+    <div class="text-center mt-12">
+      <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="btn-wa text-base">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultanos sin compromiso
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     GALERÍA + INSTAGRAM CTA
+════════════════════════════════════════════ -->
+<section id="galeria" style="background:linear-gradient(180deg,#fdf4f0 0%,#faf7f4 100%)" class="py-24">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Resultados reales</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-800 mt-2">Mirá nuestro <span class="italic-serif text-rose-500">trabajo</span></h2>
+      <p class="text-stone-400 mt-3 max-w-xl mx-auto">Cada foto es una historia de transformación. Seguinos en Instagram para ver todos los looks.</p>
+    </div>
+
+    <!-- Gallery grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
+
+      <!-- Each gallery item is a placeholder – replace src with real images -->
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-rose-100 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-rose-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Balayage natural ✨</span>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-amber-100 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-amber-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Color chocolate 🍫</span>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-stone-200 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-stone-300" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Corte bob ✂️</span>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-pink-100 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-pink-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Mechas rubias 💛</span>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-orange-100 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-orange-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Brushing con volumen 💨</span>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-purple-100 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-purple-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Keratina + brillo ✨</span>
+        </div>
+      </div>
+
+      <div class="gallery-card gallery-item relative rounded-2xl overflow-hidden bg-emerald-50 shadow-sm group">
+        <div class="absolute inset-0 flex items-center justify-center">
+          <svg class="w-10 h-10 text-emerald-200" viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+        </div>
+        <div class="gallery-overlay absolute inset-0 flex items-end p-3">
+          <span class="text-white text-xs font-semibold">Peinado de novia 💍</span>
+        </div>
+      </div>
+
+      <!-- Instagram CTA card -->
+      <div class="gallery-item rounded-2xl overflow-hidden flex flex-col items-center justify-center gap-3 p-5 text-center" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+        <svg class="w-10 h-10 text-white opacity-90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        <p class="text-white font-bold text-sm leading-tight">Ver más en<br/>Instagram</p>
+        <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener noreferrer" class="bg-white/20 hover:bg-white/30 transition text-white text-xs font-bold px-4 py-1.5 rounded-full border border-white/40">@[NOMBRE_NEGOCIO]</a>
+      </div>
+
+    </div>
+
+    <!-- Instagram main CTA -->
+    <div class="text-center mt-12">
+      <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener noreferrer" class="btn-ig text-base">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 flex-shrink-0"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Mirá nuestros resultados en Instagram
+      </a>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     SOBRE NOSOTRAS
+════════════════════════════════════════════ -->
+<section id="nosotras" class="py-24 bg-white">
+  <div class="max-w-6xl mx-auto px-5">
+    <div class="grid md:grid-cols-2 gap-16 items-center">
+
+      <!-- Image side -->
+      <div class="relative">
+        <div class="absolute -top-6 -left-6 w-56 h-56 rounded-full bg-rose-50 opacity-70 blur-3xl"></div>
+        <div class="relative bg-gradient-to-br from-rose-50 to-amber-50 rounded-3xl overflow-hidden shadow-lg" style="aspect-ratio:4/5;">
+          <div class="absolute inset-0 flex flex-col items-center justify-center gap-4">
+            <svg class="w-24 h-24 text-rose-200" viewBox="0 0 80 80" fill="currentColor"><path d="M40 8C22.3 8 8 22.3 8 40s14.3 32 32 32 32-14.3 32-32S57.7 8 40 8zm0 12c5.5 0 10 4.5 10 10s-4.5 10-10 10-10-4.5-10-10 4.5-10 10-10zm0 44.8c-8.4 0-15.8-4.3-20.2-10.8.1-6.7 13.4-10.4 20.2-10.4s20.1 3.7 20.2 10.4C55.8 60.5 48.4 64.8 40 64.8z"/></svg>
+            <p class="font-serif italic text-rose-300 text-sm text-center px-8">Foto del equipo o del local</p>
+          </div>
+          <!-- Decorative dots -->
+          <div class="absolute bottom-8 right-8 grid grid-cols-3 gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-rose-200"></span><span class="w-2 h-2 rounded-full bg-rose-300"></span><span class="w-2 h-2 rounded-full bg-rose-200"></span>
+            <span class="w-2 h-2 rounded-full bg-rose-300"></span><span class="w-2 h-2 rounded-full bg-amber-200"></span><span class="w-2 h-2 rounded-full bg-rose-300"></span>
+            <span class="w-2 h-2 rounded-full bg-rose-200"></span><span class="w-2 h-2 rounded-full bg-rose-300"></span><span class="w-2 h-2 rounded-full bg-rose-200"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Text side -->
+      <div class="flex flex-col gap-6">
+        <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Quiénes somos</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-800 leading-tight">
+          Más que un salón,<br/>
+          <span class="italic-serif text-rose-500">tu lugar de confianza</span>
+        </h2>
+        <p class="text-stone-500 leading-relaxed">
+          Somos un equipo apasionado por la belleza y el bienestar femenino, con años de experiencia en [CIUDAD]. Creemos que cada mujer tiene su propio estilo, y nuestro trabajo es ayudarte a expresarlo con el cabello que siempre soñaste.
+        </p>
+        <p class="text-stone-500 leading-relaxed">
+          En <strong class="text-stone-700">[NOMBRE_NEGOCIO]</strong> no solo hacemos cortes y colores: creamos experiencias. Desde el momento en que llegás, queremos que te sientas bienvenida, escuchada y mimada.
+        </p>
+        <ul class="flex flex-col gap-3 mt-2">
+          <li class="flex items-center gap-3 text-stone-600 text-sm">
+            <span class="w-6 h-6 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-bold flex-shrink-0">✓</span>
+            Profesionales certificadas y en constante capacitación
+          </li>
+          <li class="flex items-center gap-3 text-stone-600 text-sm">
+            <span class="w-6 h-6 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-bold flex-shrink-0">✓</span>
+            Productos de primera calidad para el cuidado de tu cabello
+          </li>
+          <li class="flex items-center gap-3 text-stone-600 text-sm">
+            <span class="w-6 h-6 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-bold flex-shrink-0">✓</span>
+            Ambiente íntimo, cálido y pensado para que te relajes
+          </li>
+          <li class="flex items-center gap-3 text-stone-600 text-sm">
+            <span class="w-6 h-6 rounded-full bg-rose-50 flex items-center justify-center text-rose-500 font-bold flex-shrink-0">✓</span>
+            Turnos fáciles y rápidos por WhatsApp
+          </li>
+        </ul>
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="btn-wa text-base w-fit mt-2">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendá tu cita ahora
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     TESTIMONIOS
+════════════════════════════════════════════ -->
+<section id="opiniones" style="background:linear-gradient(180deg,#fdf4f0 0%,#faf7f4 100%)" class="py-24">
+  <div class="max-w-6xl mx-auto px-5">
+
+    <div class="text-center mb-14">
+      <span class="text-xs font-bold uppercase tracking-widest text-rose-400">Lo que dicen nuestras clientas</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-800 mt-2">Ellas ya <span class="italic-serif text-rose-500">lo vivieron</span></h2>
+      <p class="text-stone-400 mt-3 max-w-xl mx-auto">Más de 500 clientas confían en nosotras en [CIUDAD]. Sus palabras nos inspiran cada día.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-rose-50 flex flex-col gap-4">
+        <p class="stars text-lg">★★★★★</p>
+        <p class="text-stone-600 text-sm leading-relaxed italic font-serif">"Fui por primera vez y salí enamorada del resultado. Me escucharon, entendieron exactamente lo que quería y el color quedó perfecto. ¡Volvería mil veces!"</p>
+        <div class="flex items-center gap-3 mt-auto pt-2 border-t border-rose-50">
+          <div class="w-9 h-9 rounded-full bg-rose-100 flex items-center justify-center text-rose-400 font-bold text-sm">S</div>
+          <div>
+            <p class="font-bold text-sm text-stone-700">Sofía R.</p>
+            <p class="text-xs text-stone-400">[CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-rose-50 flex flex-col gap-4">
+        <p class="stars text-lg">★★★★★</p>
+        <p class="text-stone-600 text-sm leading-relaxed italic font-serif">"Llevo años yendo y no cambiaría por nada. El trato es increíble, siempre salen ideas nuevas y el lugar es precioso. Mi cabello está más sano que nunca."</p>
+        <div class="flex items-center gap-3 mt-auto pt-2 border-t border-rose-50">
+          <div class="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center text-amber-500 font-bold text-sm">V</div>
+          <div>
+            <p class="font-bold text-sm text-stone-700">Valentina G.</p>
+            <p class="text-xs text-stone-400">[CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-rose-50 flex flex-col gap-4">
+        <p class="stars text-lg">★★★★★</p>
+        <p class="text-stone-600 text-sm leading-relaxed italic font-serif">"Me hice la keratina y quedé fascinada. El proceso fue relajante, muy profesionales y el resultado duró meses. Ya agendé la próxima por WhatsApp, facilísimo."</p>
+        <div class="flex items-center gap-3 mt-auto pt-2 border-t border-rose-50">
+          <div class="w-9 h-9 rounded-full bg-purple-100 flex items-center justify-center text-purple-400 font-bold text-sm">C</div>
+          <div>
+            <p class="font-bold text-sm text-stone-700">Camila T.</p>
+            <p class="text-xs text-stone-400">[CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-rose-50 flex flex-col gap-4">
+        <p class="stars text-lg">★★★★★</p>
+        <p class="text-stone-600 text-sm leading-relaxed italic font-serif">"Vine para mi casamiento y fue la mejor decisión. El peinado de novia quedó exactamente como lo había soñado. Todas mis invitadas me preguntaron dónde me peiné."</p>
+        <div class="flex items-center gap-3 mt-auto pt-2 border-t border-rose-50">
+          <div class="w-9 h-9 rounded-full bg-pink-100 flex items-center justify-center text-pink-400 font-bold text-sm">M</div>
+          <div>
+            <p class="font-bold text-sm text-stone-700">Martina L.</p>
+            <p class="text-xs text-stone-400">[CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-rose-50 flex flex-col gap-4">
+        <p class="stars text-lg">★★★★★</p>
+        <p class="text-stone-600 text-sm leading-relaxed italic font-serif">"Reservar por WhatsApp es súper cómodo, te responden al instante. El corte que me hicieron es el que más me gustó en años. Ya lo recomendé a todas mis amigas."</p>
+        <div class="flex items-center gap-3 mt-auto pt-2 border-t border-rose-50">
+          <div class="w-9 h-9 rounded-full bg-green-100 flex items-center justify-center text-green-500 font-bold text-sm">L</div>
+          <div>
+            <p class="font-bold text-sm text-stone-700">Luciana P.</p>
+            <p class="text-xs text-stone-400">[CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl p-7 shadow-sm border border-rose-50 flex flex-col gap-4">
+        <p class="stars text-lg">★★★★★</p>
+        <p class="text-stone-600 text-sm leading-relaxed italic font-serif">"Nunca había hecho mechas y tenía miedo. Me explicaron todo, me mostraron fotos y el resultado superó todas mis expectativas. ¡Me sentí otra persona!"</p>
+        <div class="flex items-center gap-3 mt-auto pt-2 border-t border-rose-50">
+          <div class="w-9 h-9 rounded-full bg-orange-100 flex items-center justify-center text-orange-400 font-bold text-sm">A</div>
+          <div>
+            <p class="font-bold text-sm text-stone-700">Agustina F.</p>
+            <p class="text-xs text-stone-400">[CIUDAD]</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     CTA FINAL
+════════════════════════════════════════════ -->
+<section class="py-28 relative overflow-hidden" style="background:linear-gradient(135deg,#fdf0ec 0%,#fce8df 50%,#fdf4f0 100%)">
+
+  <!-- Decorative circles -->
+  <div class="absolute -top-20 -right-20 w-80 h-80 rounded-full bg-rose-100 opacity-50 blur-3xl pointer-events-none"></div>
+  <div class="absolute -bottom-20 -left-20 w-80 h-80 rounded-full bg-amber-100 opacity-40 blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-3xl mx-auto px-5 text-center flex flex-col items-center gap-7">
+
+    <span class="text-xs font-bold uppercase tracking-widest text-rose-400 bg-rose-50 border border-rose-100 px-4 py-1 rounded-full">¿Lista para el cambio?</span>
+
+    <h2 class="font-serif text-4xl sm:text-5xl font-bold text-stone-800 leading-tight">
+      Tu nuevo look<br/>
+      <span class="italic-serif text-rose-500">te está esperando</span>
+    </h2>
+
+    <p class="text-stone-500 text-lg leading-relaxed max-w-lg">
+      Reservar es fácil y rápido. Escribinos por WhatsApp, elegí tu día y listo. Te esperamos en [CIUDAD] con los brazos abiertos.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 mt-2">
+      <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="btn-wa text-lg px-8 py-4">
+        <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Reservá tu turno por WhatsApp
+      </a>
+      <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener noreferrer" class="btn-ig text-lg px-8 py-4">
+        <svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5 flex-shrink-0"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Ver Instagram
+      </a>
+    </div>
+
+    <p class="text-stone-400 text-sm mt-2">Respondemos en minutos · Sin compromiso</p>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer class="bg-stone-900 text-stone-300 py-16">
+  <div class="max-w-6xl mx-auto px-5 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+    <!-- Brand -->
+    <div class="lg:col-span-2 flex flex-col gap-4">
+      <a href="#inicio" class="font-serif text-2xl font-bold text-white">[NOMBRE_NEGOCIO]</a>
+      <p class="text-sm leading-relaxed text-stone-400 max-w-sm">
+        Peluquería femenina en [CIUDAD]. Tu lugar de confianza para cortes, color, tratamientos y mucho más. Reservá tu turno por WhatsApp.
+      </p>
+      <div class="flex gap-3 mt-2">
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="w-10 h-10 rounded-full bg-green-600 hover:bg-green-500 flex items-center justify-center transition-colors">
+          <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        </a>
+        <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="w-10 h-10 rounded-full flex items-center justify-center transition-opacity hover:opacity-80" style="background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)">
+          <svg class="w-5 h-5 fill-white" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Links -->
+    <div class="flex flex-col gap-3">
+      <p class="font-semibold text-white text-sm uppercase tracking-widest mb-1">Navegación</p>
+      <a href="#servicios" class="text-sm text-stone-400 hover:text-rose-300 transition-colors">Servicios</a>
+      <a href="#galeria"   class="text-sm text-stone-400 hover:text-rose-300 transition-colors">Galería</a>
+      <a href="#nosotras"  class="text-sm text-stone-400 hover:text-rose-300 transition-colors">Nosotras</a>
+      <a href="#opiniones" class="text-sm text-stone-400 hover:text-rose-300 transition-colors">Opiniones</a>
+    </div>
+
+    <!-- Contact -->
+    <div class="flex flex-col gap-3">
+      <p class="font-semibold text-white text-sm uppercase tracking-widest mb-1">Contacto</p>
+      <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-green-400 transition-colors flex items-center gap-2">
+        <svg class="w-4 h-4 flex-shrink-0 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        WhatsApp
+      </a>
+      <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener noreferrer" class="text-sm text-stone-400 hover:text-rose-300 transition-colors flex items-center gap-2">
+        <svg class="w-4 h-4 flex-shrink-0 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        Instagram
+      </a>
+      <p class="text-sm text-stone-500 flex items-center gap-2 mt-1">
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+        [CIUDAD]
+      </p>
+    </div>
+
+  </div>
+
+  <div class="max-w-6xl mx-auto px-5 mt-12 pt-8 border-t border-stone-800 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-stone-500">
+    <p>&copy; 2025 [NOMBRE_NEGOCIO]. Todos los derechos reservados.</p>
+    <p>Peluquería femenina en [CIUDAD]</p>
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     FLOATING WHATSAPP BUTTON
+════════════════════════════════════════════ -->
+<a href="[WHATSAPP_LINK]" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Contactar por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+</body>
+</html>

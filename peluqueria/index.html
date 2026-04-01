@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[NOMBRE_NEGOCIO] – Barbería en [CIUDAD] | Cortes modernos y clásicos</title>
+  <meta name="description" content="La mejor barbería en [CIUDAD]. Cortes modernos, clásicos y arreglo de barba. Reservá tu turno por WhatsApp hoy mismo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Playfair Display', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              400: '#D4AF37',
+              500: '#C9A227',
+              600: '#B8901F',
+            },
+            dark: {
+              800: '#1a1a1a',
+              900: '#0d0d0d',
+            },
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+    .hero-bg {
+      background-image: linear-gradient(to bottom, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.6) 60%, rgba(13,13,13,0.95) 100%),
+        url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1600&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .about-bg {
+      background-image: linear-gradient(to right, rgba(13,13,13,0.95) 40%, rgba(13,13,13,0.6) 100%),
+        url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=80&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .btn-whatsapp:hover {
+      background-color: #1ebe5d;
+      transform: translateY(-2px);
+    }
+
+    .btn-gold {
+      background-color: #D4AF37;
+      color: #0d0d0d;
+      transition: background-color 0.2s, transform 0.2s;
+    }
+    .btn-gold:hover {
+      background-color: #C9A227;
+      transform: translateY(-2px);
+    }
+
+    .service-card:hover {
+      transform: translateY(-4px);
+      border-color: #D4AF37;
+    }
+    .service-card {
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .gallery-item img {
+      transition: transform 0.4s ease;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+
+    .float-wa {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 9999;
+      background-color: #25D366;
+      border-radius: 9999px;
+      width: 3.5rem;
+      height: 3.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .float-wa:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 28px rgba(37,211,102,0.65);
+    }
+
+    .star { color: #D4AF37; }
+
+    .divider {
+      width: 60px;
+      height: 3px;
+      background-color: #D4AF37;
+      margin: 0 auto 1.5rem;
+      border-radius: 2px;
+    }
+    .divider-left {
+      margin: 0 0 1.5rem;
+    }
+
+    .testimonial-card {
+      border-left: 3px solid #D4AF37;
+    }
+
+    @keyframes pulse-wa {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.5); }
+      50% { box-shadow: 0 4px 32px rgba(37,211,102,0.9); }
+    }
+    .float-wa { animation: pulse-wa 2.5s infinite; }
+
+    .section-dark { background-color: #0d0d0d; }
+    .section-mid  { background-color: #141414; }
+    .section-card { background-color: #1a1a1a; }
+  </style>
+</head>
+<body class="bg-dark-900 text-gray-100">
+
+  <!-- ================================================
+       BOTÓN FLOTANTE WHATSAPP
+  ================================================ -->
+  <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="float-wa" aria-label="Contactar por WhatsApp">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="28" height="28">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+    </svg>
+  </a>
+
+  <!-- ================================================
+       HERO
+  ================================================ -->
+  <section class="hero-bg min-h-screen flex flex-col justify-center items-center text-center px-6 py-24">
+    <span class="inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4 border border-gold-400 px-4 py-1 rounded-full">
+      Barbería en [CIUDAD]
+    </span>
+
+    <h1 class="text-5xl md:text-7xl font-black text-white leading-tight mb-6 max-w-4xl">
+      Cortes que te <br class="hidden md:block"/>
+      <span class="text-gold-400">definen.</span>
+    </h1>
+
+    <p class="text-gray-300 text-lg md:text-xl max-w-xl mb-10 leading-relaxed">
+      Precisión en cada corte. Estilo en cada detalle. La barbería de referencia en [CIUDAD] te espera — sin vueltas, con resultados.
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-4 items-center justify-center">
+      <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener"
+         class="btn-whatsapp inline-flex items-center gap-3 text-white font-semibold text-lg px-8 py-4 rounded-full shadow-lg">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="22" height="22">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+        </svg>
+        Reservá tu turno por WhatsApp
+      </a>
+      <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 text-gray-300 hover:text-white text-base font-medium border border-gray-600 hover:border-white px-6 py-4 rounded-full transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        Ver nuestros trabajos
+      </a>
+    </div>
+
+    <div class="mt-16 flex gap-10 text-center">
+      <div>
+        <p class="text-gold-400 text-3xl font-black font-heading">+500</p>
+        <p class="text-gray-400 text-sm mt-1">Clientes felices</p>
+      </div>
+      <div class="border-l border-gray-700"></div>
+      <div>
+        <p class="text-gold-400 text-3xl font-black font-heading">5★</p>
+        <p class="text-gray-400 text-sm mt-1">Valoración promedio</p>
+      </div>
+      <div class="border-l border-gray-700"></div>
+      <div>
+        <p class="text-gold-400 text-3xl font-black font-heading">8+</p>
+        <p class="text-gray-400 text-sm mt-1">Años de experiencia</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SERVICIOS
+  ================================================ -->
+  <section class="section-mid py-20 px-6" id="servicios">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="text-gold-400 text-sm font-semibold uppercase tracking-widest">Lo que hacemos</span>
+      <h2 class="text-4xl md:text-5xl font-black text-white mt-3 mb-4">Nuestros servicios</h2>
+      <div class="divider"></div>
+      <p class="text-gray-400 mb-14 max-w-xl mx-auto">
+        Cada servicio está pensado para que salgas sintiéndote otra persona. Calidad premium, precios honestos.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Servicio 1 -->
+        <div class="service-card section-card border border-gray-700 rounded-2xl p-7 text-left">
+          <div class="text-gold-400 text-4xl mb-4">✂️</div>
+          <h3 class="text-xl font-bold text-white mb-2">Corte clásico</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            El corte de siempre, con el nivel que siempre quisiste. Acabado prolijo, tijera y máquina.
+          </p>
+        </div>
+
+        <!-- Servicio 2 -->
+        <div class="service-card section-card border border-gray-700 rounded-2xl p-7 text-left">
+          <div class="text-gold-400 text-4xl mb-4">🪒</div>
+          <h3 class="text-xl font-bold text-white mb-2">Corte moderno / fade</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Degradados perfectos y estilos actuales. Skin fade, mid fade, high fade — lo que buscás, lo hacemos.
+          </p>
+        </div>
+
+        <!-- Servicio 3 -->
+        <div class="service-card section-card border border-gray-700 rounded-2xl p-7 text-left">
+          <div class="text-gold-400 text-4xl mb-4">🧔</div>
+          <h3 class="text-xl font-bold text-white mb-2">Arreglo de barba</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Perfilado, degradado en barba y acabado con navaja. Tu barba, impecable.
+          </p>
+        </div>
+
+        <!-- Servicio 4 -->
+        <div class="service-card section-card border border-gray-700 rounded-2xl p-7 text-left">
+          <div class="text-gold-400 text-4xl mb-4">💈</div>
+          <h3 class="text-xl font-bold text-white mb-2">Corte + barba</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            El combo completo. Salís renovado de arriba a abajo. El favorito de nuestros clientes.
+          </p>
+        </div>
+
+        <!-- Servicio 5 -->
+        <div class="service-card section-card border border-gray-700 rounded-2xl p-7 text-left">
+          <div class="text-gold-400 text-4xl mb-4">👦</div>
+          <h3 class="text-xl font-bold text-white mb-2">Corte infantil</h3>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Paciencia y habilidad para los más chicos. Un servicio especial para que venga toda la familia.
+          </p>
+        </div>
+
+        <!-- Servicio 6 -->
+        <div class="service-card section-card border border-gray-700 rounded-2xl p-7 text-left">
+          <div class="text-gold-400 text-4xl mb-4">💬</div>
+          <h3 class="text-xl font-bold text-white mb-2">¿Otro servicio?</h3>
+          <p class="text-gray-400 text-sm leading-relaxed mb-4">
+            Consultanos. Si podemos hacerlo, lo hacemos. Estamos para ayudarte.
+          </p>
+          <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener"
+             class="inline-block text-green-400 font-semibold text-sm hover:underline">
+            Consultanos por WhatsApp →
+          </a>
+        </div>
+
+      </div>
+
+      <div class="mt-12">
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener"
+           class="btn-whatsapp inline-flex items-center gap-3 text-white font-semibold text-lg px-8 py-4 rounded-full shadow-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="20" height="20">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+          </svg>
+          Reservá tu turno ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       GALERÍA / INSTAGRAM
+  ================================================ -->
+  <section class="section-dark py-20 px-6" id="galeria">
+    <div class="max-w-5xl mx-auto text-center">
+      <span class="text-gold-400 text-sm font-semibold uppercase tracking-widest">Nuestro trabajo</span>
+      <h2 class="text-4xl md:text-5xl font-black text-white mt-3 mb-4">Galería de cortes</h2>
+      <div class="divider"></div>
+      <p class="text-gray-400 mb-12 max-w-xl mx-auto">
+        No vendemos promesas. Vendemos resultados. Mirá lo que hacemos cada día en [CIUDAD].
+      </p>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-10">
+        <div class="gallery-item rounded-xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80&auto=format&fit=crop" alt="Corte de pelo barbería [CIUDAD]" loading="lazy" />
+        </div>
+        <div class="gallery-item rounded-xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1622286342621-4bd786c2447c?w=600&q=80&auto=format&fit=crop" alt="Fade y degradado en [NOMBRE_NEGOCIO]" loading="lazy" />
+        </div>
+        <div class="gallery-item rounded-xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80&auto=format&fit=crop" alt="Arreglo de barba [CIUDAD]" loading="lazy" />
+        </div>
+        <div class="gallery-item rounded-xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80&auto=format&fit=crop" alt="Barbero profesional [CIUDAD]" loading="lazy" />
+        </div>
+        <div class="gallery-item rounded-xl overflow-hidden">
+          <img src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=600&q=80&auto=format&fit=crop" alt="Corte moderno barbería" loading="lazy" />
+        </div>
+        <div class="gallery-item rounded-xl overflow-hidden relative">
+          <img src="https://images.unsplash.com/photo-1512864084360-7c0c4d1b3d15?w=600&q=80&auto=format&fit=crop" alt="Más trabajos en Instagram" loading="lazy" />
+          <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener"
+             class="absolute inset-0 bg-black/60 flex flex-col items-center justify-center gap-2 hover:bg-black/70 transition-colors">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="36" height="36">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+            </svg>
+            <span class="text-white font-semibold text-sm">Ver más en Instagram</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-3 border border-gray-600 hover:border-gold-400 text-gray-300 hover:text-gold-400 font-semibold px-7 py-3 rounded-full transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        Mirá nuestros trabajos en Instagram
+      </a>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SOBRE NOSOTROS
+  ================================================ -->
+  <section class="about-bg py-24 px-6" id="nosotros">
+    <div class="max-w-5xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="text-gold-400 text-sm font-semibold uppercase tracking-widest">Quiénes somos</span>
+        <h2 class="text-4xl md:text-5xl font-black text-white mt-3 mb-4">Sobre [NOMBRE_NEGOCIO]</h2>
+        <div class="divider divider-left"></div>
+        <p class="text-gray-300 leading-relaxed mb-5">
+          Somos una barbería ubicada en [CIUDAD], con más de 8 años cortando y marcando la diferencia. Creemos que un buen corte no es un lujo — es parte de cómo te mostrás al mundo.
+        </p>
+        <p class="text-gray-300 leading-relaxed mb-8">
+          Nuestro equipo está capacitado en las técnicas más actuales: desde fades perfectos hasta cortes clásicos atemporales. Trabajamos con productos de primera calidad y atención personalizada en cada visita.
+        </p>
+        <ul class="space-y-3 text-gray-300">
+          <li class="flex items-center gap-3">
+            <span class="text-gold-400 text-lg">✓</span>
+            <span>Barberos certificados y en constante formación</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-gold-400 text-lg">✓</span>
+            <span>Ambiente premium y relajado</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-gold-400 text-lg">✓</span>
+            <span>Turnos rápidos por WhatsApp</span>
+          </li>
+          <li class="flex items-center gap-3">
+            <span class="text-gold-400 text-lg">✓</span>
+            <span>Ubicados en el corazón de [CIUDAD]</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Stats card -->
+      <div class="section-card border border-gray-700 rounded-3xl p-8 backdrop-blur-sm">
+        <div class="grid grid-cols-2 gap-6">
+          <div class="text-center py-6 border-b border-gray-700">
+            <p class="text-gold-400 text-4xl font-black font-heading">8+</p>
+            <p class="text-gray-400 text-sm mt-2">Años de experiencia</p>
+          </div>
+          <div class="text-center py-6 border-b border-gray-700">
+            <p class="text-gold-400 text-4xl font-black font-heading">500+</p>
+            <p class="text-gray-400 text-sm mt-2">Clientes satisfechos</p>
+          </div>
+          <div class="text-center py-6">
+            <p class="text-gold-400 text-4xl font-black font-heading">3</p>
+            <p class="text-gray-400 text-sm mt-2">Barberos expertos</p>
+          </div>
+          <div class="text-center py-6">
+            <p class="text-gold-400 text-4xl font-black font-heading">5★</p>
+            <p class="text-gray-400 text-sm mt-2">Valoración media</p>
+          </div>
+        </div>
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener"
+           class="btn-whatsapp mt-6 w-full inline-flex items-center justify-center gap-3 text-white font-semibold py-4 rounded-xl">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="20" height="20">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+          </svg>
+          Consultanos ahora
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       TESTIMONIOS
+  ================================================ -->
+  <section class="section-mid py-20 px-6" id="testimonios">
+    <div class="max-w-4xl mx-auto text-center">
+      <span class="text-gold-400 text-sm font-semibold uppercase tracking-widest">Lo que dicen</span>
+      <h2 class="text-4xl md:text-5xl font-black text-white mt-3 mb-4">Testimonios</h2>
+      <div class="divider"></div>
+
+      <div class="grid md:grid-cols-3 gap-6 mt-10">
+
+        <div class="testimonial-card section-card rounded-2xl p-6 text-left">
+          <div class="flex gap-1 mb-3">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">
+            "Vine de recomendación y me quedé. El fade que me hicieron quedó impecable. Ya soy cliente fijo de [NOMBRE_NEGOCIO]."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold-400 flex items-center justify-center text-dark-900 font-bold text-sm">M</div>
+            <div>
+              <p class="text-white text-sm font-semibold">Matías R.</p>
+              <p class="text-gray-500 text-xs">[CIUDAD]</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card section-card rounded-2xl p-6 text-left">
+          <div class="flex gap-1 mb-3">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">
+            "El mejor lugar de [CIUDAD] para cortarse. Ambiente copado, turno rápido por WhatsApp y el resultado siempre de 10."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold-400 flex items-center justify-center text-dark-900 font-bold text-sm">L</div>
+            <div>
+              <p class="text-white text-sm font-semibold">Lucas P.</p>
+              <p class="text-gray-500 text-xs">[CIUDAD]</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card section-card rounded-2xl p-6 text-left">
+          <div class="flex gap-1 mb-3">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <p class="text-gray-300 text-sm leading-relaxed mb-4">
+            "Llevo a mi hijo también y siempre sale contento. El trato es excelente y el precio justo. Muy recomendable."
+          </p>
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-gold-400 flex items-center justify-center text-dark-900 font-bold text-sm">A</div>
+            <div>
+              <p class="text-white text-sm font-semibold">Andrés G.</p>
+              <p class="text-gray-500 text-xs">[CIUDAD]</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CTA FINAL
+  ================================================ -->
+  <section class="section-dark py-24 px-6">
+    <div class="max-w-3xl mx-auto text-center">
+      <span class="inline-block text-gold-400 text-sm font-semibold uppercase tracking-widest border border-gold-400 px-4 py-1 rounded-full mb-6">
+        ¿Listo para el cambio?
+      </span>
+      <h2 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">
+        Tu próximo corte te está <span class="text-gold-400">esperando.</span>
+      </h2>
+      <p class="text-gray-400 text-lg mb-10 max-w-xl mx-auto">
+        Reservá tu turno en segundos por WhatsApp. Sin apps, sin formularios — solo mandanos un mensaje y listo.
+      </p>
+
+      <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener"
+         class="btn-whatsapp inline-flex items-center gap-3 text-white font-bold text-xl px-10 py-5 rounded-full shadow-2xl">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="white" width="26" height="26">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+          <path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+        </svg>
+        Reservá tu turno por WhatsApp
+      </a>
+
+      <p class="text-gray-600 text-sm mt-6">
+        También podés ver todos nuestros trabajos en
+        <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener" class="text-gray-400 hover:text-gold-400 underline transition-colors">Instagram</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="section-card border-t border-gray-800 py-12 px-6">
+    <div class="max-w-5xl mx-auto">
+      <div class="grid md:grid-cols-3 gap-10 mb-10">
+
+        <div>
+          <h3 class="text-white text-xl font-bold mb-3">[NOMBRE_NEGOCIO]</h3>
+          <p class="text-gray-500 text-sm leading-relaxed">
+            La barbería de referencia en [CIUDAD]. Cortes modernos y clásicos, atención de primera.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Contacto</h4>
+          <ul class="space-y-3 text-sm text-gray-400">
+            <li>
+              <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="hover:text-green-400 flex items-center gap-2 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+                </svg>
+                WhatsApp
+              </a>
+            </li>
+            <li>
+              <a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener" class="hover:text-pink-400 flex items-center gap-2 transition-colors">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+                </svg>
+                Instagram
+              </a>
+            </li>
+            <li class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16" class="text-gold-400">
+                <path fill-rule="evenodd" d="M11.54 22.351l.07.04.028.016a.76.76 0 00.723 0l.028-.015.071-.041a16.975 16.975 0 001.144-.742 19.58 19.58 0 002.683-2.282c1.944-2.079 3.952-5.442 3.716-9.883v-.028a4.125 4.125 0 00-2.06-3.44l-.485-.28A7.5 7.5 0 0012 4.5a7.5 7.5 0 00-5.438 1.36l-.485.28A4.126 4.126 0 004.017 9.5v.028c-.236 4.44 1.773 7.803 3.716 9.883a19.584 19.584 0 002.681 2.28 16.878 16.878 0 001.126.739zM12 13.5a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/>
+              </svg>
+              [CIUDAD]
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-4">Horarios</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li class="flex justify-between"><span>Lunes – Viernes</span><span class="text-gray-300">9:00 – 20:00</span></li>
+            <li class="flex justify-between"><span>Sábados</span><span class="text-gray-300">9:00 – 18:00</span></li>
+            <li class="flex justify-between"><span>Domingos</span><span class="text-gray-500">Cerrado</span></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-gray-800 pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-600">
+        <p>&copy; 2025 [NOMBRE_NEGOCIO] – Todos los derechos reservados</p>
+        <p>Barbería en <span class="text-gray-500">[CIUDAD]</span></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
