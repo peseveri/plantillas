@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>[NOMBRE_NEGOCIO] – Veterinaria y Pet Shop en [CIUDAD]</title>
+  <meta name="description" content="Veterinaria y pet shop en [CIUDAD]. Consultas, vacunación, cirugías, peluquería canina y alimento con envío a domicilio. Pedí tu turno por WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Fredoka', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+          },
+          colors: {
+            // Paleta principal: cambiá estos valores para adaptar la marca
+            teal:  { 50:'#effcf9', 100:'#c9f5ec', 200:'#94eadb', 300:'#5bd6c4', 400:'#2fbcaa', 500:'#16a08f', 600:'#0f8175', 700:'#11675f', 800:'#13524d', 900:'#0b3532' },
+            coral: { 100:'#ffe8df', 300:'#ffb59a', 400:'#ff9270', 500:'#ff7448', 600:'#ec5a2c' },
+            sun:   { 100:'#fff5d6', 300:'#ffd970', 400:'#ffc93c' },
+            cream: '#fffaf4',
+            ink:   '#1d2b2a',
+          },
+        },
+      },
+    }
+  </script>
+  <style>
+    body { font-family: 'Nunito', sans-serif; color: #1d2b2a; background: #fffaf4; }
+    h1, h2, h3, h4, .font-heading { font-family: 'Fredoka', sans-serif; }
+
+    /* Blobs decorativos */
+    .blob { position: absolute; border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; filter: blur(0.5px); z-index: 0; }
+    @keyframes morph {
+      0%, 100% { border-radius: 42% 58% 63% 37% / 41% 44% 56% 59%; }
+      50%      { border-radius: 58% 42% 38% 62% / 55% 61% 39% 45%; }
+    }
+    .blob-anim { animation: morph 12s ease-in-out infinite; }
+
+    @keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .floaty  { animation: floaty 5s ease-in-out infinite; }
+    .floaty2 { animation: floaty 6s ease-in-out infinite 1s; }
+
+    /* Botones */
+    .btn-wa { background:#25D366; color:#fff; transition: transform .2s, box-shadow .2s, background .2s; box-shadow: 0 10px 25px -8px rgba(37,211,102,.6); }
+    .btn-wa:hover { background:#1ebe5d; transform: translateY(-2px); box-shadow: 0 14px 30px -8px rgba(37,211,102,.7); }
+    .btn-primary { background:#16a08f; color:#fff; transition: transform .2s, background .2s, box-shadow .2s; box-shadow: 0 10px 25px -10px rgba(22,160,143,.7); }
+    .btn-primary:hover { background:#0f8175; transform: translateY(-2px); }
+
+    /* Tarjetas */
+    .card { transition: transform .3s ease, box-shadow .3s ease; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 25px 50px -20px rgba(17,103,95,.35); }
+
+    .product-img { aspect-ratio: 1/1; overflow: hidden; }
+    .product-img img { width:100%; height:100%; object-fit:cover; transition: transform .5s ease; }
+    .card:hover .product-img img { transform: scale(1.07); }
+
+    /* Huellitas de fondo */
+    .paws {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%2316a08f' fill-opacity='0.06'%3E%3Cellipse cx='30' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='50' cy='28' rx='8' ry='10'/%3E%3Cellipse cx='70' cy='38' rx='9' ry='11'/%3E%3Cellipse cx='14' cy='56' rx='7' ry='9'/%3E%3Cpath d='M50 48c-14 0-26 14-26 26 0 8 8 10 14 8s8-4 12-4 6 2 12 4 14 0 14-8c0-12-12-26-26-26z'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Reveal on scroll */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity:1; transform:none; transition:none; }
+      .blob-anim, .floaty, .floaty2, .float-wa { animation:none !important; }
+    }
+
+    /* Tabs pet shop */
+    .tab-btn[aria-selected="true"] { background:#16a08f; color:#fff; border-color:#16a08f; }
+
+    /* FAQ */
+    details summary { list-style:none; cursor:pointer; }
+    details summary::-webkit-details-marker { display:none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform .25s; }
+
+    /* WhatsApp flotante */
+    .float-wa {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 60;
+      width: 3.75rem; height: 3.75rem; border-radius: 9999px; background:#25D366;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow: 0 6px 24px rgba(37,211,102,.5); transition: transform .2s;
+      animation: pulse-wa 2.5s infinite;
+    }
+    .float-wa:hover { transform: scale(1.1); }
+    @keyframes pulse-wa { 0%,100% { box-shadow: 0 6px 24px rgba(37,211,102,.5); } 50% { box-shadow: 0 6px 36px rgba(37,211,102,.9); } }
+
+    .nav-scrolled { background: rgba(255,250,244,.92); backdrop-filter: blur(10px); box-shadow: 0 6px 24px -14px rgba(17,103,95,.4); }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- ================================================
+       ÍCONOS (sprite SVG reutilizable)
+  ================================================ -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="i-wa" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path fill="currentColor" d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.122 1.532 5.856L.054 23.25a.75.75 0 00.916.983l5.578-1.459A11.945 11.945 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.75a9.708 9.708 0 01-4.953-1.355l-.355-.21-3.676.962.98-3.585-.23-.37A9.714 9.714 0 012.25 12C2.25 6.615 6.615 2.25 12 2.25S21.75 6.615 21.75 12 17.385 21.75 12 21.75z"/>
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+    </symbol>
+    <symbol id="i-paw" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M8.35 3c1.18-.17 2.43 1.12 2.79 2.9.36 1.77-.29 3.35-1.47 3.53-1.17.18-2.43-1.11-2.8-2.89C6.5 4.77 7.17 3.2 8.35 3m7.5 0c1.19.17 1.85 1.77 1.5 3.54-.38 1.78-1.63 3.07-2.81 2.89-1.19-.17-1.84-1.75-1.47-3.53.36-1.78 1.61-3.07 2.78-2.9M3 7.6c1.14-.49 2.69.4 3.5 1.94.76 1.58.5 3.24-.63 3.73-1.13.49-2.67-.39-3.46-1.96C1.62 9.75 1.9 8.08 3 7.6m18 0c1.1.48 1.38 2.15.59 3.71-.79 1.57-2.33 2.45-3.46 1.96-1.13-.49-1.39-2.15-.63-3.73C18.31 8 19.86 7.11 21 7.6m-1.67 10.78c.04.94-.68 1.98-1.54 2.37-1.79.82-3.91-.88-5.9-.88-1.99 0-4.13 1.77-5.89.88-1-.49-1.69-1.79-1.56-2.87.18-1.49 1.97-2.29 3.03-3.38 1.41-1.41 2.41-4.06 4.42-4.06 2 0 3.06 2.61 4.41 4.06 1.11 1.22 2.96 2.25 3.03 3.88z"/>
+    </symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 10.41V7h-2v6.24l4.59 2.66 1-1.73L13 12.41z"/>
+    </symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M3 4h11v9h1.5V7H19l3 4v6h-2a3 3 0 01-6 0H9a3 3 0 01-6 0H1V6a2 2 0 012-2zm3 15a1 1 0 100-2 1 1 0 000 2zm11 0a1 1 0 100-2 1 1 0 000 2zm-1-8h4.2L18 8h-2v3z"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+    </symbol>
+  </svg>
+
+  <!-- ================================================
+       BOTÓN FLOTANTE WHATSAPP
+  ================================================ -->
+  <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="float-wa text-white" aria-label="Escribinos por WhatsApp">
+    <svg width="30" height="30"><use href="#i-wa"/></svg>
+  </a>
+
+  <!-- ================================================
+       NAV
+  ================================================ -->
+  <header id="nav" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 h-20 flex items-center justify-between">
+      <a href="#inicio" class="flex items-center gap-2">
+        <span class="w-10 h-10 rounded-2xl bg-teal-500 text-white grid place-items-center shadow-lg shadow-teal-500/30">
+          <svg width="22" height="22"><use href="#i-paw"/></svg>
+        </span>
+        <span class="font-heading text-xl font-semibold text-teal-800">[NOMBRE_NEGOCIO]</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 font-semibold text-ink/80">
+        <a href="#servicios" class="hover:text-teal-600 transition-colors">Veterinaria</a>
+        <a href="#petshop" class="hover:text-teal-600 transition-colors">Pet Shop</a>
+        <a href="#nosotros" class="hover:text-teal-600 transition-colors">Nosotros</a>
+        <a href="#faq" class="hover:text-teal-600 transition-colors">Preguntas</a>
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="btn-primary px-5 py-2.5 rounded-full text-sm">Pedir turno</a>
+      </nav>
+
+      <button id="menuBtn" class="md:hidden w-11 h-11 rounded-xl bg-white shadow grid place-items-center" aria-label="Abrir menú" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#11675f" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="md:hidden hidden px-5 pb-5">
+      <div class="bg-white rounded-3xl shadow-xl p-5 flex flex-col gap-1 font-semibold">
+        <a href="#servicios" class="py-3 px-3 rounded-xl hover:bg-teal-50">Veterinaria</a>
+        <a href="#petshop" class="py-3 px-3 rounded-xl hover:bg-teal-50">Pet Shop</a>
+        <a href="#nosotros" class="py-3 px-3 rounded-xl hover:bg-teal-50">Nosotros</a>
+        <a href="#faq" class="py-3 px-3 rounded-xl hover:bg-teal-50">Preguntas frecuentes</a>
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="btn-wa mt-2 py-3 rounded-full text-center">Pedir turno por WhatsApp</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================
+       HERO
+  ================================================ -->
+  <section id="inicio" class="relative overflow-hidden pt-32 pb-20 md:pt-40 md:pb-28">
+    <div class="blob blob-anim bg-teal-100 w-[520px] h-[520px] -top-40 -left-40"></div>
+    <div class="blob blob-anim bg-coral-100 w-[420px] h-[420px] top-1/3 -right-32" style="animation-delay:-4s"></div>
+    <div class="absolute inset-0 paws"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 grid lg:grid-cols-2 gap-14 items-center">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 bg-white text-teal-700 font-bold text-sm px-4 py-2 rounded-full shadow-sm border border-teal-100">
+          <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+          Veterinaria & Pet Shop en [CIUDAD]
+        </span>
+
+        <h1 class="font-heading text-5xl md:text-6xl lg:text-7xl font-bold text-teal-900 leading-[1.05] mt-6 mb-6">
+          Cuidamos a quien <span class="relative inline-block text-coral-500">más querés
+            <svg class="absolute -bottom-2 left-0 w-full" viewBox="0 0 200 12" preserveAspectRatio="none"><path d="M2 9c40-6 120-8 196-3" stroke="#ffc93c" stroke-width="5" fill="none" stroke-linecap="round"/></svg>
+          </span>
+        </h1>
+
+        <p class="text-lg md:text-xl text-ink/70 max-w-lg mb-9 leading-relaxed">
+          Atención veterinaria con amor y todo lo que tu mascota necesita en un solo lugar. Consultas, vacunas, peluquería y alimento con envío a domicilio.
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="btn-wa inline-flex items-center justify-center gap-3 font-bold text-lg px-8 py-4 rounded-full">
+            <svg width="22" height="22"><use href="#i-wa"/></svg>
+            Pedí tu turno
+          </a>
+          <a href="#petshop" class="inline-flex items-center justify-center gap-2 font-bold text-lg px-8 py-4 rounded-full bg-white text-teal-700 border-2 border-teal-100 hover:border-teal-300 transition-colors">
+            Ver Pet Shop →
+          </a>
+        </div>
+
+        <div class="flex items-center gap-4 mt-10">
+          <div class="flex -space-x-3">
+            <img class="w-11 h-11 rounded-full border-[3px] border-cream object-cover" src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=120&q=80&auto=format&fit=crop" alt="" />
+            <img class="w-11 h-11 rounded-full border-[3px] border-cream object-cover" src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=120&q=80&auto=format&fit=crop" alt="" />
+            <img class="w-11 h-11 rounded-full border-[3px] border-cream object-cover" src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=120&q=80&auto=format&fit=crop" alt="" />
+            <span class="w-11 h-11 rounded-full border-[3px] border-cream bg-coral-400 text-white text-xs font-bold grid place-items-center">+2k</span>
+          </div>
+          <div>
+            <p class="text-sun-400 text-lg leading-none">★★★★★</p>
+            <p class="text-sm text-ink/60 font-semibold">+2.000 mascotas felices</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Imagen hero -->
+      <div class="relative reveal">
+        <div class="relative mx-auto w-full max-w-md aspect-[4/5]">
+          <div class="absolute inset-0 bg-teal-400 rounded-[3rem] rotate-6"></div>
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=900&q=80&auto=format&fit=crop"
+               alt="Mascotas felices en [NOMBRE_NEGOCIO]"
+               class="relative w-full h-full object-cover rounded-[3rem] shadow-2xl" />
+
+          <div class="floaty absolute -left-6 md:-left-14 top-10 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-coral-100 text-coral-500 grid place-items-center text-xl">🚑</span>
+            <div>
+              <p class="font-heading font-semibold text-teal-900 leading-tight">Urgencias</p>
+              <p class="text-xs text-ink/60 font-semibold">Atención 24 hs</p>
+            </div>
+          </div>
+
+          <div class="floaty2 absolute -right-4 md:-right-10 bottom-14 bg-white rounded-2xl shadow-xl p-4 flex items-center gap-3">
+            <span class="w-11 h-11 rounded-xl bg-teal-50 text-teal-600 grid place-items-center">
+              <svg width="22" height="22"><use href="#i-truck"/></svg>
+            </span>
+            <div>
+              <p class="font-heading font-semibold text-teal-900 leading-tight">Envío gratis</p>
+              <p class="text-xs text-ink/60 font-semibold">En compras +$[MONTO]</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FRANJA DE CONFIANZA
+  ================================================ -->
+  <section class="bg-teal-700 text-white">
+    <div class="max-w-6xl mx-auto px-5 py-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div><p class="font-heading text-3xl md:text-4xl font-bold text-sun-300">10+</p><p class="text-teal-100 text-sm font-semibold mt-1">Años cuidando mascotas</p></div>
+      <div><p class="font-heading text-3xl md:text-4xl font-bold text-sun-300">2.000+</p><p class="text-teal-100 text-sm font-semibold mt-1">Pacientes atendidos</p></div>
+      <div><p class="font-heading text-3xl md:text-4xl font-bold text-sun-300">24/7</p><p class="text-teal-100 text-sm font-semibold mt-1">Guardia de urgencias</p></div>
+      <div><p class="font-heading text-3xl md:text-4xl font-bold text-sun-300">500+</p><p class="text-teal-100 text-sm font-semibold mt-1">Productos en el shop</p></div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       SERVICIOS VETERINARIOS
+  ================================================ -->
+  <section id="servicios" class="py-24 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-coral-500 font-extrabold uppercase tracking-widest text-sm">Veterinaria</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold text-teal-900 mt-3 mb-4">Salud de punta a cola</h2>
+        <p class="text-ink/65 text-lg">Profesionales que aman lo que hacen, con equipamiento moderno y trato cálido para perros, gatos y exóticos.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Servicio 1 -->
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 grid place-items-center text-3xl mb-5">🩺</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mb-2">Consultas clínicas</h3>
+          <p class="text-ink/65 leading-relaxed">Chequeos generales, diagnóstico y seguimiento. Turnos rápidos y sin esperas largas.</p>
+        </div>
+        <!-- Servicio 2 -->
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <div class="w-14 h-14 rounded-2xl bg-coral-100 grid place-items-center text-3xl mb-5">💉</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mb-2">Vacunación y desparasitación</h3>
+          <p class="text-ink/65 leading-relaxed">Plan sanitario completo para cachorros y adultos. Te avisamos cuando toca el refuerzo.</p>
+        </div>
+        <!-- Servicio 3 -->
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <div class="w-14 h-14 rounded-2xl bg-sun-100 grid place-items-center text-3xl mb-5">🏥</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mb-2">Cirugías y castraciones</h3>
+          <p class="text-ink/65 leading-relaxed">Quirófano equipado, anestesia inhalatoria y monitoreo durante toda la recuperación.</p>
+        </div>
+        <!-- Servicio 4 -->
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <div class="w-14 h-14 rounded-2xl bg-sun-100 grid place-items-center text-3xl mb-5">🔬</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mb-2">Laboratorio y ecografías</h3>
+          <p class="text-ink/65 leading-relaxed">Análisis clínicos, ecografías y radiografías con resultados en el día.</p>
+        </div>
+        <!-- Servicio 5 -->
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <div class="w-14 h-14 rounded-2xl bg-teal-50 grid place-items-center text-3xl mb-5">🛁</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mb-2">Peluquería y baño</h3>
+          <p class="text-ink/65 leading-relaxed">Baño, corte de raza, corte de uñas y limpieza de oídos. Salen perfumados y felices.</p>
+        </div>
+        <!-- Servicio 6 -->
+        <div class="card reveal rounded-3xl p-8 bg-gradient-to-br from-coral-500 to-coral-600 text-white relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-8 text-white/10"><svg width="160" height="160"><use href="#i-paw"/></svg></div>
+          <div class="w-14 h-14 rounded-2xl bg-white/20 grid place-items-center text-3xl mb-5">🚑</div>
+          <h3 class="font-heading text-2xl font-semibold mb-2">Urgencias 24 hs</h3>
+          <p class="text-white/90 leading-relaxed mb-5">¿Tu mascota no se siente bien? Escribinos ya. Guardia todos los días del año.</p>
+          <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="relative inline-flex items-center gap-2 bg-white text-coral-600 font-bold px-5 py-2.5 rounded-full hover:bg-coral-100 transition-colors">
+            <svg width="18" height="18"><use href="#i-wa"/></svg> Urgencia ahora
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       PET SHOP
+  ================================================ -->
+  <section id="petshop" class="py-24 px-5 bg-teal-50/60 relative overflow-hidden">
+    <div class="absolute inset-0 paws"></div>
+    <div class="relative max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 reveal">
+        <div class="max-w-xl">
+          <span class="text-coral-500 font-extrabold uppercase tracking-widest text-sm">Pet Shop</span>
+          <h2 class="font-heading text-4xl md:text-5xl font-bold text-teal-900 mt-3 mb-4">Todo para tu mascota</h2>
+          <p class="text-ink/65 text-lg">Alimentos premium, accesorios, juguetes e higiene. Pedí por WhatsApp y te lo llevamos a tu casa.</p>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button class="tab-btn px-5 py-2.5 rounded-full border-2 border-teal-200 bg-white font-bold text-teal-700 transition-colors" role="tab" aria-selected="true"  data-filter="all">Todo</button>
+          <button class="tab-btn px-5 py-2.5 rounded-full border-2 border-teal-200 bg-white font-bold text-teal-700 transition-colors" role="tab" aria-selected="false" data-filter="alimento">Alimento</button>
+          <button class="tab-btn px-5 py-2.5 rounded-full border-2 border-teal-200 bg-white font-bold text-teal-700 transition-colors" role="tab" aria-selected="false" data-filter="accesorios">Accesorios</button>
+          <button class="tab-btn px-5 py-2.5 rounded-full border-2 border-teal-200 bg-white font-bold text-teal-700 transition-colors" role="tab" aria-selected="false" data-filter="juguetes">Juguetes</button>
+        </div>
+      </div>
+
+      <!-- Productos: duplicá un bloque .product para agregar más -->
+      <div id="products" class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+
+        <div class="product card bg-white rounded-3xl p-3" data-cat="alimento">
+          <div class="product-img rounded-2xl relative">
+            <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?w=600&q=80&auto=format&fit=crop" alt="Alimento balanceado para perros" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-coral-500 text-white text-xs font-bold px-3 py-1 rounded-full">-15%</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-teal-500 uppercase tracking-wide">Alimento</p>
+            <h3 class="font-heading text-lg font-semibold text-teal-900 leading-snug mt-1">Balanceado perro adulto 15kg</h3>
+            <div class="flex items-center justify-between mt-3">
+              <p class="font-heading text-xl font-bold text-ink">$[PRECIO]</p>
+              <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="w-10 h-10 rounded-full btn-wa grid place-items-center" aria-label="Pedir por WhatsApp"><svg width="18" height="18"><use href="#i-wa"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product card bg-white rounded-3xl p-3" data-cat="alimento">
+          <div class="product-img rounded-2xl">
+            <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&q=80&auto=format&fit=crop" alt="Alimento para gatos" loading="lazy" />
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-teal-500 uppercase tracking-wide">Alimento</p>
+            <h3 class="font-heading text-lg font-semibold text-teal-900 leading-snug mt-1">Alimento gato castrado 7,5kg</h3>
+            <div class="flex items-center justify-between mt-3">
+              <p class="font-heading text-xl font-bold text-ink">$[PRECIO]</p>
+              <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="w-10 h-10 rounded-full btn-wa grid place-items-center" aria-label="Pedir por WhatsApp"><svg width="18" height="18"><use href="#i-wa"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product card bg-white rounded-3xl p-3" data-cat="accesorios">
+          <div class="product-img rounded-2xl relative">
+            <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=600&q=80&auto=format&fit=crop" alt="Correas y collares" loading="lazy" />
+            <span class="absolute top-3 left-3 bg-sun-400 text-ink text-xs font-bold px-3 py-1 rounded-full">Nuevo</span>
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-teal-500 uppercase tracking-wide">Accesorios</p>
+            <h3 class="font-heading text-lg font-semibold text-teal-900 leading-snug mt-1">Pechera + correa reflectiva</h3>
+            <div class="flex items-center justify-between mt-3">
+              <p class="font-heading text-xl font-bold text-ink">$[PRECIO]</p>
+              <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="w-10 h-10 rounded-full btn-wa grid place-items-center" aria-label="Pedir por WhatsApp"><svg width="18" height="18"><use href="#i-wa"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="product card bg-white rounded-3xl p-3" data-cat="juguetes">
+          <div class="product-img rounded-2xl">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80&auto=format&fit=crop" alt="Juguetes para perros" loading="lazy" />
+          </div>
+          <div class="p-3">
+            <p class="text-xs font-bold text-teal-500 uppercase tracking-wide">Juguetes</p>
+            <h3 class="font-heading text-lg font-semibold text-teal-900 leading-snug mt-1">Kit juguetes resistentes</h3>
+            <div class="flex items-center justify-between mt-3">
+              <p class="font-heading text-xl font-bold text-ink">$[PRECIO]</p>
+              <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="w-10 h-10 rounded-full btn-wa grid place-items-center" aria-label="Pedir por WhatsApp"><svg width="18" height="18"><use href="#i-wa"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Beneficios del shop -->
+      <div class="grid md:grid-cols-3 gap-5 mt-12">
+        <div class="reveal flex items-center gap-4 bg-white rounded-2xl p-5">
+          <span class="w-12 h-12 shrink-0 rounded-xl bg-teal-500 text-white grid place-items-center"><svg width="24" height="24"><use href="#i-truck"/></svg></span>
+          <div><p class="font-heading font-semibold text-teal-900 text-lg">Envío a domicilio</p><p class="text-sm text-ink/60">En [CIUDAD] y alrededores</p></div>
+        </div>
+        <div class="reveal flex items-center gap-4 bg-white rounded-2xl p-5">
+          <span class="w-12 h-12 shrink-0 rounded-xl bg-coral-500 text-white grid place-items-center text-xl">💳</span>
+          <div><p class="font-heading font-semibold text-teal-900 text-lg">Todos los medios de pago</p><p class="text-sm text-ink/60">Efectivo, transferencia, tarjetas</p></div>
+        </div>
+        <div class="reveal flex items-center gap-4 bg-white rounded-2xl p-5">
+          <span class="w-12 h-12 shrink-0 rounded-xl bg-sun-400 text-ink grid place-items-center text-xl">🔁</span>
+          <div><p class="font-heading font-semibold text-teal-900 text-lg">Pedido recurrente</p><p class="text-sm text-ink/60">Te recordamos cuándo reponer el alimento</p></div>
+        </div>
+      </div>
+
+      <div class="text-center mt-12">
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="btn-wa inline-flex items-center gap-3 font-bold text-lg px-8 py-4 rounded-full">
+          <svg width="22" height="22"><use href="#i-wa"/></svg>
+          Consultá stock y precios
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CÓMO FUNCIONA
+  ================================================ -->
+  <section class="py-24 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-coral-500 font-extrabold uppercase tracking-widest text-sm">Simple y rápido</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold text-teal-900 mt-3">Pedí tu turno en 3 pasos</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-10 relative">
+        <div class="hidden md:block absolute top-10 left-[16%] right-[16%] border-t-[3px] border-dashed border-teal-200"></div>
+        <div class="reveal text-center relative">
+          <div class="w-20 h-20 mx-auto rounded-full bg-teal-500 text-white font-heading text-3xl font-bold grid place-items-center shadow-xl shadow-teal-500/30 ring-8 ring-cream">1</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mt-6 mb-2">Escribinos</h3>
+          <p class="text-ink/65 max-w-xs mx-auto">Mandanos un WhatsApp con el nombre de tu mascota y qué necesita.</p>
+        </div>
+        <div class="reveal text-center relative">
+          <div class="w-20 h-20 mx-auto rounded-full bg-coral-500 text-white font-heading text-3xl font-bold grid place-items-center shadow-xl shadow-coral-500/30 ring-8 ring-cream">2</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mt-6 mb-2">Elegí el horario</h3>
+          <p class="text-ink/65 max-w-xs mx-auto">Te pasamos los turnos disponibles y reservás el que te quede mejor.</p>
+        </div>
+        <div class="reveal text-center relative">
+          <div class="w-20 h-20 mx-auto rounded-full bg-sun-400 text-ink font-heading text-3xl font-bold grid place-items-center shadow-xl shadow-sun-400/40 ring-8 ring-cream">3</div>
+          <h3 class="font-heading text-2xl font-semibold text-teal-900 mt-6 mb-2">¡Listo!</h3>
+          <p class="text-ink/65 max-w-xs mx-auto">Te recordamos el turno un día antes. Vos solo traé a tu compañero.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       NOSOTROS
+  ================================================ -->
+  <section id="nosotros" class="py-24 px-5 bg-white">
+    <div class="max-w-6xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+      <div class="reveal relative">
+        <div class="grid grid-cols-2 gap-4">
+          <img src="https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?w=600&q=80&auto=format&fit=crop" alt="Veterinaria atendiendo a un perro" class="rounded-3xl object-cover w-full h-72 mt-10" loading="lazy" />
+          <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&q=80&auto=format&fit=crop" alt="Perro feliz" class="rounded-3xl object-cover w-full h-72" loading="lazy" />
+        </div>
+        <div class="absolute left-1/2 -translate-x-1/2 -bottom-6 bg-teal-700 text-white rounded-2xl px-6 py-4 shadow-xl flex items-center gap-3 whitespace-nowrap">
+          <svg width="28" height="28" class="text-sun-300"><use href="#i-paw"/></svg>
+          <div><p class="font-heading font-semibold text-lg leading-tight">Desde [AÑO]</p><p class="text-teal-100 text-xs font-semibold">en [CIUDAD]</p></div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <span class="text-coral-500 font-extrabold uppercase tracking-widest text-sm">Quiénes somos</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold text-teal-900 mt-3 mb-6">Un equipo que trata a tu mascota como propia</h2>
+        <p class="text-ink/70 text-lg leading-relaxed mb-5">
+          En [NOMBRE_NEGOCIO] combinamos medicina veterinaria de calidad con la calidez de un lugar de barrio. Conocemos a cada paciente por su nombre.
+        </p>
+        <p class="text-ink/70 text-lg leading-relaxed mb-8">
+          Nuestro equipo de veterinarios se capacita constantemente para darte el mejor diagnóstico, y en el pet shop te asesoramos para elegir el alimento ideal.
+        </p>
+        <ul class="grid sm:grid-cols-2 gap-4">
+          <li class="flex items-center gap-3 font-semibold"><span class="w-7 h-7 rounded-full bg-teal-100 text-teal-600 grid place-items-center"><svg width="16" height="16"><use href="#i-check"/></svg></span>Veterinarios matriculados</li>
+          <li class="flex items-center gap-3 font-semibold"><span class="w-7 h-7 rounded-full bg-teal-100 text-teal-600 grid place-items-center"><svg width="16" height="16"><use href="#i-check"/></svg></span>Atención a domicilio</li>
+          <li class="flex items-center gap-3 font-semibold"><span class="w-7 h-7 rounded-full bg-teal-100 text-teal-600 grid place-items-center"><svg width="16" height="16"><use href="#i-check"/></svg></span>Historia clínica digital</li>
+          <li class="flex items-center gap-3 font-semibold"><span class="w-7 h-7 rounded-full bg-teal-100 text-teal-600 grid place-items-center"><svg width="16" height="16"><use href="#i-check"/></svg></span>Recordatorio de vacunas</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       TESTIMONIOS
+  ================================================ -->
+  <section id="opiniones" class="py-24 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-coral-500 font-extrabold uppercase tracking-widest text-sm">Opiniones</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold text-teal-900 mt-3">Familias que confían en nosotros</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <p class="text-sun-400 text-xl mb-4">★★★★★</p>
+          <p class="text-ink/75 leading-relaxed mb-6">"Operaron a mi gata y el seguimiento fue increíble. Me mandaban fotos y novedades todo el tiempo. Súper recomendables."</p>
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-full bg-coral-100 text-coral-600 font-heading font-bold grid place-items-center">C</span>
+            <div><p class="font-bold text-teal-900">Carolina M.</p><p class="text-sm text-ink/50">Mamá de Mora 🐱</p></div>
+          </div>
+        </div>
+        <div class="card reveal bg-teal-700 text-white rounded-3xl p-8 md:-translate-y-4">
+          <p class="text-sun-300 text-xl mb-4">★★★★★</p>
+          <p class="text-white/90 leading-relaxed mb-6">"Le compro el alimento a Rocco por WhatsApp y me lo traen a casa el mismo día. Y cuando toca vacuna, me avisan. Un lujo."</p>
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-full bg-white/20 font-heading font-bold grid place-items-center">J</span>
+            <div><p class="font-bold">Javier L.</p><p class="text-sm text-teal-100">Papá de Rocco 🐶</p></div>
+          </div>
+        </div>
+        <div class="card reveal bg-white rounded-3xl p-8 border border-teal-50">
+          <p class="text-sun-400 text-xl mb-4">★★★★★</p>
+          <p class="text-ink/75 leading-relaxed mb-6">"Una urgencia un domingo a la noche y nos atendieron al toque. Profesionales y con mucho amor por los animales."</p>
+          <div class="flex items-center gap-3">
+            <span class="w-11 h-11 rounded-full bg-teal-100 text-teal-700 font-heading font-bold grid place-items-center">S</span>
+            <div><p class="font-bold text-teal-900">Sofía R.</p><p class="text-sm text-ink/50">Mamá de Lola y Toby 🐾</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       FAQ
+  ================================================ -->
+  <section id="faq" class="py-24 px-5 bg-white">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12 reveal">
+        <span class="text-coral-500 font-extrabold uppercase tracking-widest text-sm">Preguntas frecuentes</span>
+        <h2 class="font-heading text-4xl md:text-5xl font-bold text-teal-900 mt-3">¿Tenés dudas?</h2>
+      </div>
+      <div class="space-y-4">
+        <details class="reveal group bg-cream rounded-2xl p-6 border border-teal-50" open>
+          <summary class="flex justify-between items-center gap-4 font-heading text-xl font-semibold text-teal-900">¿Necesito turno para una consulta?<span class="faq-icon text-coral-500 text-3xl leading-none">+</span></summary>
+          <p class="text-ink/70 mt-4 leading-relaxed">Recomendamos pedir turno por WhatsApp para evitar esperas, pero también atendemos por orden de llegada. Las urgencias se atienden siempre.</p>
+        </details>
+        <details class="reveal group bg-cream rounded-2xl p-6 border border-teal-50">
+          <summary class="flex justify-between items-center gap-4 font-heading text-xl font-semibold text-teal-900">¿Hacen envíos del pet shop?<span class="faq-icon text-coral-500 text-3xl leading-none">+</span></summary>
+          <p class="text-ink/70 mt-4 leading-relaxed">Sí, enviamos a [CIUDAD] y alrededores. Los pedidos antes de las 14 hs llegan en el día. Envío gratis en compras mayores a $[MONTO].</p>
+        </details>
+        <details class="reveal group bg-cream rounded-2xl p-6 border border-teal-50">
+          <summary class="flex justify-between items-center gap-4 font-heading text-xl font-semibold text-teal-900">¿Qué medios de pago aceptan?<span class="faq-icon text-coral-500 text-3xl leading-none">+</span></summary>
+          <p class="text-ink/70 mt-4 leading-relaxed">Efectivo, transferencia, Mercado Pago y tarjetas de débito y crédito.</p>
+        </details>
+        <details class="reveal group bg-cream rounded-2xl p-6 border border-teal-50">
+          <summary class="flex justify-between items-center gap-4 font-heading text-xl font-semibold text-teal-900">¿Atienden animales exóticos?<span class="faq-icon text-coral-500 text-3xl leading-none">+</span></summary>
+          <p class="text-ink/70 mt-4 leading-relaxed">Atendemos perros, gatos, conejos, hurones y aves. Consultanos por otras especies.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CTA FINAL
+  ================================================ -->
+  <section class="py-20 px-5">
+    <div class="max-w-6xl mx-auto relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-teal-500 to-teal-700 px-8 py-16 md:p-20 text-center text-white reveal">
+      <div class="blob blob-anim bg-white/10 w-80 h-80 -top-24 -left-20"></div>
+      <div class="blob blob-anim bg-coral-400/30 w-72 h-72 -bottom-24 -right-16" style="animation-delay:-6s"></div>
+      <div class="relative z-10">
+        <p class="text-5xl mb-4">🐶 🐱</p>
+        <h2 class="font-heading text-4xl md:text-6xl font-bold mb-5 leading-tight">Tu mascota merece<br class="hidden md:block" /> lo mejor</h2>
+        <p class="text-teal-50 text-lg md:text-xl max-w-xl mx-auto mb-10">Escribinos y coordinamos el turno o tu pedido en minutos. Sin apps ni formularios.</p>
+        <a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="btn-wa inline-flex items-center gap-3 font-bold text-xl px-10 py-5 rounded-full">
+          <svg width="26" height="26"><use href="#i-wa"/></svg>
+          Escribinos por WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       UBICACIÓN + FOOTER
+  ================================================ -->
+  <footer class="bg-teal-900 text-teal-50 pt-20 pb-10 px-5">
+    <div class="max-w-6xl mx-auto">
+      <div class="grid lg:grid-cols-2 gap-12 mb-14">
+        <div>
+          <a href="#inicio" class="flex items-center gap-2 mb-5">
+            <span class="w-11 h-11 rounded-2xl bg-teal-500 text-white grid place-items-center"><svg width="24" height="24"><use href="#i-paw"/></svg></span>
+            <span class="font-heading text-2xl font-semibold text-white">[NOMBRE_NEGOCIO]</span>
+          </a>
+          <p class="text-teal-100/70 max-w-sm mb-8">Veterinaria y pet shop en [CIUDAD]. Salud, cuidado y todo lo que tu mascota necesita.</p>
+
+          <div class="grid sm:grid-cols-2 gap-8">
+            <div>
+              <h4 class="font-heading text-sun-300 text-lg font-semibold mb-4">Contacto</h4>
+              <ul class="space-y-3 text-teal-100/80">
+                <li><a href="[WHATSAPP_LINK]" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><svg width="18" height="18"><use href="#i-wa"/></svg>WhatsApp</a></li>
+                <li><a href="[INSTAGRAM_LINK]" target="_blank" rel="noopener" class="flex items-center gap-2 hover:text-white"><svg width="18" height="18"><use href="#i-ig"/></svg>Instagram</a></li>
+                <li class="flex items-start gap-2"><svg width="18" height="18" class="shrink-0 mt-0.5"><use href="#i-pin"/></svg>[DIRECCION], [CIUDAD]</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="font-heading text-sun-300 text-lg font-semibold mb-4">Horarios</h4>
+              <ul class="space-y-2 text-teal-100/80 text-sm">
+                <li class="flex justify-between gap-4"><span>Lun – Vie</span><span class="text-white font-semibold">9:00 – 20:00</span></li>
+                <li class="flex justify-between gap-4"><span>Sábados</span><span class="text-white font-semibold">9:00 – 14:00</span></li>
+                <li class="flex justify-between gap-4"><span>Urgencias</span><span class="text-coral-300 font-semibold">24 hs</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa: reemplazá [DIRECCION] y [CIUDAD] o pegá el embed de Google Maps -->
+        <div class="rounded-3xl overflow-hidden border-4 border-teal-800 min-h-[280px]">
+          <iframe
+            title="Ubicación de [NOMBRE_NEGOCIO]"
+            src="https://www.google.com/maps?q=[DIRECCION],+[CIUDAD]&output=embed"
+            class="w-full h-full min-h-[280px]" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <div class="border-t border-teal-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-teal-100/50">
+        <p>&copy; <span id="year">2026</span> [NOMBRE_NEGOCIO] – Todos los derechos reservados</p>
+        <p class="flex items-center gap-2">Hecho con <svg width="14" height="14" class="text-coral-400"><use href="#i-paw"/></svg> en [CIUDAD]</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Nav con fondo al scrollear
+    const nav = document.getElementById('nav');
+    const onScroll = () => nav.classList.toggle('nav-scrolled', window.scrollY > 20);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+
+    // Menú mobile
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden') === false;
+      menuBtn.setAttribute('aria-expanded', open);
+      if (open) nav.classList.add('nav-scrolled'); else onScroll();
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      menuBtn.setAttribute('aria-expanded', false);
+    }));
+
+    // Filtro de productos
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.setAttribute('aria-selected', 'false'));
+        btn.setAttribute('aria-selected', 'true');
+        const f = btn.dataset.filter;
+        document.querySelectorAll('#products .product').forEach(p => {
+          p.style.display = (f === 'all' || p.dataset.cat === f) ? '' : 'none';
+        });
+      });
+    });
+
+    // Animación de entrada
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
